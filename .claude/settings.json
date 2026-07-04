@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/backup.ps1\"" }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "/bin/bash -c '[ \"$(uname)\" = \"Darwin\" ] || exit 0; exec /bin/bash \".claude/hooks/backup.sh\"'" }
+        ]
+      }
+    ]
+  }
+}
